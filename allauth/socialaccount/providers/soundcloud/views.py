@@ -14,7 +14,7 @@ class SoundCloudOAuth2Adapter(OAuth2Adapter):
     authorize_url = 'https://soundcloud.com/connect'
     profile_url = 'https://api.soundcloud.com/me.json'
 
-    def complete_login(self, request, app, token):
+    def complete_login(self, request, app, token, **kwargs):
         resp = requests.get(self.profile_url,
                             params={ 'oauth_token': token.token })
         extra_data = resp.json()
