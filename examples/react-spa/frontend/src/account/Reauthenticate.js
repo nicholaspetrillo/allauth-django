@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import FormErrors from '../FormErrors'
-import { reauthenticate } from '../lib/allauth'
+import { reauthenticate, Flows } from '../lib/allauth'
+import ReauthenticateFlow from './ReauthenticateFlow'
 
 export default function Reauthenticate () {
   const [password, setPassword] = useState('')
@@ -18,12 +19,7 @@ export default function Reauthenticate () {
     })
   }
   return (
-    <div>
-      <h1> Confirm Access</h1>
-      <p>
-        Please reauthenticate to safeguard your account.
-      </p>
-
+    <ReauthenticateFlow flow={Flows.REAUTHENTICATE}>
       <p>Enter your password:</p>
 
       <FormErrors errors={response.data?.form?.errors} />
@@ -32,6 +28,6 @@ export default function Reauthenticate () {
         <FormErrors errors={response.data?.error?.detail?.password} />
       </div>
       <button disabled={response.fetching} onClick={() => submit()}>Confirm</button>
-    </div>
+    </ReauthenticateFlow>
   )
 }
