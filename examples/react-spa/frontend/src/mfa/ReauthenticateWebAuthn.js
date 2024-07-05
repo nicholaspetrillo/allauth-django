@@ -27,7 +27,7 @@ export default function ReauthenticateWebAuthn () {
   }
 
   return (
-    <ReauthenticateFlow flow={Flows.MFA_REAUTHENTICATE_WEBAUTHN}>
+    <ReauthenticateFlow flow={Flows.MFA_REAUTHENTICATE}>
 
       <Button disabled={response.fetching} onClick={() => submit()}>Use security key</Button>
     </ReauthenticateFlow>
